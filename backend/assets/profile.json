@@ -1,0 +1,22 @@
+{
+  "name": "Your Name",
+  "email": "your.email@example.com",
+  "location": "City, State",
+  "open_to_relocate": true,
+  "target_roles": [
+    "Software Engineer",
+    "ML Engineer",
+    "Backend Engineer",
+    "Data Engineer"
+  ],
+  "seniority": "X+ years",
+  "narrative": "Describe your professional identity and core strengths in 2-3 sentences. Focus on what makes you distinctive — your stack, your impact area, and your scale of work.",
+  "strengths": [
+    "Quantified achievement 1 (e.g. 500K+ records/day pipeline)",
+    "Quantified achievement 2 (e.g. ~30% ML inference improvement)",
+    "Technical strength 3 (e.g. RAG/LLM systems)",
+    "Technical strength 4 (e.g. ETL automation with Airflow)",
+    "Technical strength 5 (e.g. Kubernetes microservices on AWS)"
+  ],
+  "not_a_fit": []
+}

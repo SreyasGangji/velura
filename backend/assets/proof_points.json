@@ -1,0 +1,28 @@
+{
+  "metrics": [
+    "X+ records daily with sub-Yms latency",
+    "~Z% ML inference performance improvement",
+    "W% reduction in data processing latency",
+    "V% improvement in data availability",
+    "U% improvement in end-to-end inference accuracy",
+    "T developer hours saved per week",
+    "~S% reduction in manual debugging effort",
+    "R+ internal stakeholders served"
+  ],
+  "technologies_used": [
+    "Python", "FastAPI", "Flask",
+    "AWS", "EC2", "S3", "Lambda", "ECS",
+    "Kubernetes", "Docker", "Terraform", "GitHub Actions",
+    "Apache Airflow", "Spark",
+    "PostgreSQL", "MongoDB", "Redis",
+    "TensorFlow", "PyTorch", "Scikit-learn",
+    "Node.js", "TypeScript"
+  ],
+  "companies": ["Company A", "Company B"],
+  "roles": [
+    "Software Engineer",
+    "ML Engineer",
+    "Backend Engineer",
+    "Data Engineer"
+  ]
+}

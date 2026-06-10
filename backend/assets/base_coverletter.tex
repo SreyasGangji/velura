@@ -1,0 +1,87 @@
+\documentclass[8pt, letterpaper]{article}
+
+\usepackage[
+    ignoreheadfoot,
+    top=0.35in,
+    bottom=0.35in,
+    left=0.18in,
+    right=0.18in,
+]{geometry}
+\usepackage{titlesec}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{48, 87, 156}
+\usepackage[
+    pdftitle={Your Name's Cover Letter},
+    pdfauthor={Your Name},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{bookmark}
+\usepackage{iftex}
+\usepackage{setspace}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.08in}
+
+\setstretch{1.15}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{#2}}
+
+\begin{document}
+
+    % ── Header ───────────────────────────────────────────────────────────
+    \begin{center}
+        \textbf{\fontsize{16pt}{16pt}\selectfont\color{primaryColor} Your Name}
+
+        \small
+        City, State (open to relocate)~\textbar~%
+        \hrefWithoutArrow{mailto:your.email@example.com}{your.email@example.com}~\textbar~%
+        \hrefWithoutArrow{tel:+10000000000}{+1 (000)-000-0000}~\textbar~%
+        \hrefWithoutArrow{https://www.linkedin.com/in/yourprofile}{linkedin.com/in/yourprofile}~\textbar~%
+        \hrefWithoutArrow{https://github.com/yourusername}{github.com/yourusername}
+    \end{center}
+
+    \vspace{0.05in}
+    {\color{primaryColor}\rule{\linewidth}{0.4pt}}
+    \vspace{0.10in}
+
+    % ── Date ─────────────────────────────────────────────────────────────
+    \normalsize
+    \today
+
+    \vspace{0.10in}
+
+    Dear Hiring Team,
+
+    % ── Opening: role + company enthusiasm ───────────────────────────────
+    {[Opening paragraph: Express enthusiasm for the specific role and company. Mention the job title and why you are a strong fit in 2--3 sentences.]}
+
+    % ── Body 1: most relevant experience + metric ─────────────────────────
+    {[Body paragraph 1: Highlight your most relevant experience for this role. Reference a specific achievement with a metric (e.g.\ the 500K+ records/day pipeline, the \textasciitilde30\% ML improvement, the 35\% latency reduction). Connect it directly to what the company needs.]}
+
+    % ── Body 2: skills and value ──────────────────────────────────────────
+    {[Body paragraph 2: Highlight 2--3 technical skills or tools that match the job description. Describe how you have used them to solve real problems and the impact created.]}
+
+    % ── Closing: call to action ───────────────────────────────────────────
+    {[Closing paragraph: Reiterate your interest and fit. Express that you would welcome the opportunity to discuss how your background aligns with the team's goals. Thank them for their time.]}
+
+    \vspace{0.10in}
+
+    Sincerely,
+
+    \vspace{0.25in}
+
+    \textbf{Your Name}
+
+\end{document}

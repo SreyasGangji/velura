@@ -1,0 +1,228 @@
+\documentclass[8pt, letterpaper]{article}
+
+\usepackage[
+    ignoreheadfoot,
+    top=0.2in,
+    bottom=0.2in,
+    left=0.18in,
+    right=0.18in,
+    footskip=0.2cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{48, 87, 156}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Your Name's Resume},
+    pdfauthor={Your Name},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+\usepackage{setspace}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\titleformat{\section}{
+    \needspace{2\baselineskip}\bfseries\normalsize\color{primaryColor}
+}{}{0pt}{}[\color{primaryColor}\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{-1pt}{0.11cm}{0.13cm}
+
+\renewcommand\labelitemi{\textbullet}
+
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0pt,
+        parsep=0pt,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0.2cm + 0.00001cm}{0.2cm + 0.00001cm}
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.1}
+}{
+    \par\kern\topsep
+}
+
+\newcommand{\Sep}{\small\space\textbar\space}
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{#2}}
+\setstretch{0.94}
+
+\begin{document}
+
+    \begin{header}
+        \textbf{\fontsize{16pt}{16pt}\selectfont\color{primaryColor} Your Name}
+
+        \small
+        \href{mailto:your.email@example.com}{your.email@example.com}
+        \Sep \href{tel:+10000000000}{+1 (000)-000-0000}
+        \Sep \href{https://linkedin.com/in/yourprofile}{linkedin.com/in/yourprofile}
+        \Sep \href{https://github.com/yourusername}{github.com/yourusername}
+    \end{header}
+
+    \vspace{0.04cm}
+
+    \section{SUMMARY}
+
+        \begin{onecolentry}
+            Software Engineer with 4+ years of experience building scalable backend systems, AI/ML pipelines, and cloud-native applications using Python, AWS, and Kubernetes. Proven in developing production-grade microservices and RAG-based ML systems, enabling real-time inference on 500K+ records/day with low-latency performance. Strong background in data engineering (Airflow, ETL, SQL optimization) and distributed systems, consistently improving system efficiency, model performance, and scalability.
+        \end{onecolentry}
+
+    \section{TECHNICAL SKILLS}
+
+        \begin{onecolentry}
+            \textbf{Programming Languages:} Python, Java, Go (Golang), JavaScript (ES6+), TypeScript, SQL
+        \end{onecolentry}
+        \vspace{0.02cm}
+        \begin{onecolentry}
+            \textbf{Core CS:} Data Structures \& Algorithms, OOP, Multithreading, System Design, Distributed Systems
+        \end{onecolentry}
+        \vspace{0.02cm}
+        \begin{onecolentry}
+            \textbf{Backend \& APIs:} FastAPI, Flask, Node.js, Express.js, React.js, Next.js, REST APIs, GraphQL, Microservices
+        \end{onecolentry}
+        \vspace{0.02cm}
+        \begin{onecolentry}
+            \textbf{Cloud \& DevOps:} AWS (EC2, S3, Lambda, ECS, SageMaker), Docker, Kubernetes, Terraform, CI/CD (GitHub Actions), Linux
+        \end{onecolentry}
+        \vspace{0.02cm}
+        \begin{onecolentry}
+            \textbf{AI/ML \& GenAI:} Scikit-learn, TensorFlow, PyTorch, LLMs (OpenAI, Llama), RAG, LangChain, MLflow, CloudWatch
+        \end{onecolentry}
+        \vspace{0.02cm}
+        \begin{onecolentry}
+            \textbf{Databases \& Data Engineering:} PostgreSQL, MongoDB, Snowflake, Redis, Apache Airflow, Spark, Dask, Pandas, ETL/ELT, dbt
+        \end{onecolentry}
+
+    \section{EXPERIENCE}
+
+        \begin{twocolentry}{
+            \textbf{Chicago, IL}
+
+            \textbf{Apr 2025 -- Present}}
+            \textbf{ZS Associates}
+
+            \textbf{Software Developer (AI/ML)}
+        \end{twocolentry}
+
+        \vspace{0.05cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Developed backend components for an AI-driven supply-chain analytics platform using Python and AWS, building data pipelines and services to process large operational datasets and support ML inference workflows.
+                \item Built FastAPI and Flask microservices to serve machine learning predictions, enabling real-time processing of 500K+ records daily with sub-120 ms latency.
+                \item Implemented Retrieval Augmented Generation (RAG) pipelines using embedding models and vector search to improve contextual data retrieval for enterprise analytics and decision-support applications.
+                \item Improved ML inference performance by ~30\% by introducing asynchronous processing, caching strategies, and optimized model-serving workflows for high-volume workloads.
+                \item Designed ETL and orchestration pipelines using Apache Airflow and AWS Lambda, automating data ingestion and transformation while optimizing SQL queries and indexing to improve data availability and retrieval performance by 25--30\%.
+                \item Containerized AI services using Docker and deployed scalable microservices on Kubernetes (AWS), implementing monitoring with MLflow and AWS CloudWatch to track model performance, latency, and system reliability.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.07cm}
+
+        \begin{twocolentry}{
+            \textbf{Chicago, IL}
+
+            \textbf{Jul 2021 -- Dec 2023}}
+            \textbf{Value Labs}
+
+            \textbf{Software Developer}
+        \end{twocolentry}
+
+        \vspace{0.05cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Developed backend services in Python and Node.js to support healthcare analytics platforms used by 100+ data scientists and analysts.
+                \item Built and deployed a patient readmission model (XGBoost) on AWS SageMaker, improving prediction accuracy by 12\%.
+                \item Implemented ETL pipelines with Apache Airflow and Dask to process healthcare datasets (EHR, claims, lab data) stored in Snowflake and PostgreSQL, reducing data processing time by 35\%.
+                \item Built React.js dashboards with GraphQL APIs and integrated CI/CD pipelines (GitHub Actions) to automate testing and deployment, improving release efficiency and reducing manual effort.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.07cm}
+
+        \begin{twocolentry}{
+            \textbf{Chicago, IL}
+
+            \textbf{Jan 2021 -- Jun 2021}}
+            \textbf{Value Labs}
+
+            \textbf{Python Developer}
+        \end{twocolentry}
+
+        \vspace{0.05cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Wrote Python and SQL scripts to analyze healthcare KPIs, including claim processing time, network adequacy, and population health metrics across datasets covering 1.5M+ members, generating insights used for operational and planning decisions.
+                \item Built time-series forecasting models using Prophet and ARIMA to predict member enrollment and service utilization, improving forecast accuracy by 5\%, and developed Flask-based RESTful APIs to expose forecasting outputs to internal analytics tools, saving nearly 20 developer hours per week.
+            \end{highlights}
+        \end{onecolentry}
+
+    \section{EDUCATION}
+
+        \begin{twocolentry}{\textbf{2022 -- 2024}}
+            \textbf{Master of Science, Computer Science}
+        \end{twocolentry}
+
+        \begin{twocolentry}{}
+            \textit{Illinois Institute of Technology, Chicago, IL}
+        \end{twocolentry}
+
+        \vspace{0.05cm}
+
+        \begin{twocolentry}{\textbf{2017 -- 2021}}
+            \textbf{Bachelor of Engineering, Computer Science}
+        \end{twocolentry}
+
+        \begin{twocolentry}{}
+            \textit{Osmania University, Hyderabad, India}
+        \end{twocolentry}
+
+\end{document}

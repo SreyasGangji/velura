@@ -1,0 +1,127 @@
+.root {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ── Sidebar ────────────────────────────────── */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 0.75rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  transition: width 200ms ease;
+  overflow: hidden;
+}
+.sidebar.collapsed { width: 64px; }
+
+/* Logo */
+.sidebarLogo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.logoMark { flex-shrink: 0; }
+.logoText {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+/* Nav */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.5625rem 0.75rem;
+  border-radius: 8px;
+  color: var(--nav-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 200ms ease;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.navItem:hover {
+  background: var(--brand-muted);
+  color: var(--brand);
+}
+.navActive {
+  background: var(--nav-active-bg) !important;
+  color: var(--nav-active-text) !important;
+}
+.navIcon { flex-shrink: 0; display: flex; }
+.navLabel { overflow: hidden; }
+
+/* Bottom */
+.sidebarBottom {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.iconBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 200ms ease;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 100%;
+}
+.iconBtn:hover { background: var(--brand-muted); color: var(--brand); }
+
+/* Collapse toggle */
+.collapseBtn {
+  position: absolute;
+  top: 50%;
+  right: -12px;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 200ms ease;
+}
+.collapseBtn:hover { border-color: var(--brand); color: var(--brand); }
+
+/* ── Main ───────────────────────────────────── */
+.main {
+  flex: 1;
+  overflow-y: auto;
+  min-width: 0;
+}

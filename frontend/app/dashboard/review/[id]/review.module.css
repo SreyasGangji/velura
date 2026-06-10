@@ -1,0 +1,316 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr 320px;
+  flex: 1;
+  overflow: hidden;
+  gap: 0;
+}
+
+/* ── Editor panel ─────────────────────────────────────────────────────────── */
+.editorPanel {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.tabBar {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+.tab {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 200ms ease;
+  border-bottom: 2px solid transparent;
+}
+.tab:hover { color: var(--text-primary); }
+.tabActive {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+}
+
+/* Structured / Raw LaTeX mode toggle */
+.modeToggle {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--bg);
+  border-radius: 6px;
+  margin-right: 10px;
+}
+.modeBtn {
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 150ms ease;
+  white-space: nowrap;
+}
+.modeBtn:hover { color: var(--text-primary); }
+.modeBtnActive {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Structured editor */
+.structuredEditor {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.structSection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.structLabel {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+.structJobHeader {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+.summaryArea {
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  resize: vertical;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 150ms ease;
+  box-sizing: border-box;
+}
+.summaryArea:focus { border-color: var(--brand); }
+
+.bulletItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.bulletDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  margin-top: 11px;
+  flex-shrink: 0;
+}
+.bulletInput {
+  flex: 1;
+  padding: 6px 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  outline: none;
+  transition: border-color 150ms ease;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 44px;
+  box-sizing: border-box;
+  width: 100%;
+}
+.bulletInput:focus { border-color: var(--brand); }
+
+/* ── PDF preview panel ────────────────────────────────────────────────────── */
+.previewPanel {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+  padding: 0.75rem;
+  gap: 0.75rem;
+  background: var(--bg);
+}
+.previewLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* ── Right column ─────────────────────────────────────────────────────────── */
+.atsColumn {
+  overflow-y: auto;
+  background: var(--surface);
+}
+.atsPanel {
+  padding: 1.25rem;
+}
+.scoreCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem 0;
+}
+.atsBreakdown { margin-bottom: 0.5rem; }
+.atsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.checks { display: flex; flex-direction: column; gap: 5px; }
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Keywords panel ───────────────────────────────────────────────────────── */
+.kwPanel {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.tagCloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 0.75rem;
+}
+.kwTag {
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  border: none;
+  cursor: default;
+  transition: all 150ms ease;
+  line-height: 1.4;
+}
+.kwFound {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+.kwMissing {
+  background: rgba(100, 116, 139, 0.15);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.kwMissing:hover { background: rgba(100, 116, 139, 0.28); }
+.kwSelected {
+  background: rgba(91, 184, 232, 0.18);
+  color: var(--highlight);
+  outline: 1px solid var(--highlight);
+  cursor: pointer;
+}
+.kwCustomRow {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 0.625rem;
+}
+.kwInput {
+  flex: 1;
+  padding: 5px 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+.kwInput:focus { border-color: var(--brand); }
+.kwAddBtn {
+  padding: 5px 12px;
+  background: var(--border);
+  border: none;
+  border-radius: 6px;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 150ms ease;
+}
+.kwAddBtn:hover { background: var(--brand); color: #fff; }
+
+/* ── Skills panel ─────────────────────────────────────────────────────────── */
+.skillsPanel {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.skillRow {
+  margin-bottom: 8px;
+}
+.skillLabel {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+}
+.skillInput {
+  width: 100%;
+  padding: 5px 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  outline: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: border-color 150ms ease;
+  box-sizing: border-box;
+}
+.skillInput:focus { border-color: var(--brand); }
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .panels { grid-template-columns: 1fr; grid-template-rows: auto; overflow: auto; }
+  .root { height: auto; }
+  .editorPanel, .previewPanel { height: 400px; border-right: none; border-bottom: 1px solid var(--border); }
+  .atsColumn { border: none; }
+}
